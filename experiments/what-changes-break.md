@@ -24,4 +24,4 @@ It missed the ninth failure without any hint. In 7 of the 10 search cases I had 
 
 ---
 
-[How I tested, and what the setups contain](../docs/method.md) · Next: [24 real bug fixes](bug-fixes.md)
+[How I tested, and what the setups contain](../docs/method.md) · Next: [What happens with two calls at once, or a crash?](concurrency-and-crashes.md)

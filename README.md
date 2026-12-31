@@ -34,6 +34,7 @@ What paid off was adding something exactly where the model goes wrong without it
 | **[A security step with attack tests](experiments/security-step.md)**<br><sub>20 tasks, 40 runs</sub> | 13 instead of 8 of 20 solutions secure, 38 % more expensive | Check again with 80 new tasks |
 | **[Checking after a change what depends on it](experiments/what-changes-break.md)**<br><sub>9 past failures, 24 ordinary changes</sub> | 8 of 9 failures reported, 3 of 24 ordinary changes blocked for no reason | Becomes part of the workflow |
 | **[Looking for the same bug elsewhere](experiments/what-changes-break.md)**<br><sub>10 fixes</sub> | Found in 9 of 10 cases, about 1 USD per search | Keep measuring in daily work |
+| **[Playing through two calls at once and crashes](experiments/concurrency-and-crashes.md)**<br><sub>1 application, 320 orders, 66 crashes</sub> | Found the known bug, silent after the fix | Use it for code that writes to databases |
 | **[More random test cases](experiments/smaller-experiments.md)**<br><sub>7 planted errors</sub> | 5,000 instead of 100 found every planted error | Use it for functions that calculate |
 
 ### What whole setups change
@@ -52,6 +53,7 @@ What paid off was adding something exactly where the model goes wrong without it
 |---|---|---|
 | **[Stopping everything that looks risky](experiments/false-alarms.md)**<br><sub>1,072 stops</sub> | 43 to 49 % of the stops were needless | Three answers: stop, ask, warn |
 | **[Deny patterns and hooks in Claude Code](experiments/deny-patterns.md)**<br><sub>19 cases, repeatable</sub> | `rm -fr` gets past a rule for `rm -rf` | Take commands apart, block on failure |
+| **[Collecting other spellings for the same rule](experiments/deny-patterns.md#how-many-spellings-does-a-rule-catch)**<br><sub>407 spellings, 18 rules</sub> | 229 instead of 168 stopped, no new false alarm on 106 judged stops | Test every rule with other spellings |
 | **[A call graph to find missed places](experiments/what-changes-break.md)**<br><sub>11 fixes</sub> | Named 2 of 11 | Not adopted for this |
 | **[An extra review tool](experiments/smaller-experiments.md)**<br><sub>8 pull requests, 15 known bugs</sub> | Found no more bugs than the same model without it | Not adopted |
 
@@ -83,6 +85,7 @@ No packages and no account needed. The [data](data) covers the bug fixes, the pr
 - The security step on 80 new tasks, unchanged
 - A setup that loads only what is used
 
+New results are added continuously, see the [changelog](CHANGELOG.md).
 Found a mistake, or measured something different? [Open an issue](https://github.com/patricznr1/coding-agent-experiments/issues/new/choose).
 
 ## License

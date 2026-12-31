@@ -34,6 +34,7 @@ Gelohnt hat sich, genau dort etwas zu ergänzen, wo das Modell ohne Hilfe danebe
 | **[Ein Sicherheitsschritt mit Angriffstests](experiments/security-step.de.md)**<br><sub>20 Aufgaben, 40 Läufe</sub> | 13 statt 8 von 20 Lösungen sicher, 38 % teurer | Mit 80 neuen Aufgaben nachprüfen |
 | **[Nach einer Änderung prüfen, was davon abhängt](experiments/what-changes-break.de.md)**<br><sub>9 alte Schäden, 24 gewöhnliche Änderungen</sub> | 8 von 9 Schäden gemeldet, 3 von 24 gewöhnlichen Änderungen ohne Grund gesperrt | Wird Teil des Ablaufs |
 | **[Denselben Fehler anderswo suchen](experiments/what-changes-break.de.md)**<br><sub>10 Korrekturen</sub> | In 9 von 10 Fällen gefunden, rund 1 USD je Suche | Im Alltag weiter messen |
+| **[Zwei Aufrufe zugleich und Abstürze durchspielen](experiments/concurrency-and-crashes.de.md)**<br><sub>1 Anwendung, 320 Reihenfolgen, 66 Abstürze</sub> | Den bekannten Fehler gefunden, nach der Korrektur still | Bei Code nutzen, der in Datenbanken schreibt |
 | **[Mehr zufällige Testfälle](experiments/smaller-experiments.de.md)**<br><sub>7 eingebaute Fehler</sub> | 5.000 statt 100 fanden jeden eingebauten Fehler | Bei Funktionen nutzen, die rechnen |
 
 ### Was ganze Aufbauten verändern
@@ -52,6 +53,7 @@ Gelohnt hat sich, genau dort etwas zu ergänzen, wo das Modell ohne Hilfe danebe
 |---|---|---|
 | **[Alles stoppen, was riskant aussieht](experiments/false-alarms.de.md)**<br><sub>1.072 Stopps</sub> | 43 bis 49 % der Stopps waren unnötig | Drei Antworten: stoppen, fragen, warnen |
 | **[Sperrmuster und Hooks in Claude Code](experiments/deny-patterns.de.md)**<br><sub>19 Fälle, wiederholbar</sub> | `rm -fr` kommt an einer Regel für `rm -rf` vorbei | Befehle zerlegen, bei Ausfall sperren |
+| **[Andere Schreibweisen für dieselbe Regel sammeln](experiments/deny-patterns.de.md#wie-viele-schreibweisen-fängt-eine-regel)**<br><sub>407 Schreibweisen, 18 Regeln</sub> | 229 statt 168 gestoppt, kein neuer Fehlalarm an 106 beurteilten Stopps | Jede Regel mit Ausweichformen testen |
 | **[Ein Aufrufgraph für übersehene Stellen](experiments/what-changes-break.de.md)**<br><sub>11 Korrekturen</sub> | Nannte 2 von 11 | Dafür nicht übernommen |
 | **[Ein zusätzliches Prüfwerkzeug](experiments/smaller-experiments.de.md)**<br><sub>8 Pull Requests, 15 bekannte Fehler</sub> | Fand nicht mehr Fehler als dasselbe Modell ohne das Werkzeug | Nicht übernommen |
 
@@ -83,6 +85,7 @@ Pakete oder ein Konto brauchst du dafür nicht. Die [Daten](data) decken die Feh
 - Der Sicherheitsschritt an 80 neuen Aufgaben, unverändert
 - Ein Aufbau, der nur lädt, was benutzt wird
 
+Neue Ergebnisse kommen laufend dazu, die [Änderungen](CHANGELOG.md) stehen auf Englisch.
 Einen Fehler gefunden oder etwas anderes gemessen? [Schreib ein Issue](https://github.com/patricznr1/coding-agent-experiments/issues/new/choose).
 
 ## Lizenz

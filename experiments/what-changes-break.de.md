@@ -24,4 +24,4 @@ Den neunten Schaden übersah sie ohne Hinweis. In 7 der 10 Suchfälle hatte ich 
 
 ---
 
-[Wie ich getestet habe und was in den Aufbauten steckt](../docs/method.de.md) · Weiter: [24 echte Fehlerbehebungen](bug-fixes.de.md)
+[Wie ich getestet habe und was in den Aufbauten steckt](../docs/method.de.md) · Weiter: [Was passiert bei zwei Aufrufen zugleich oder einem Absturz?](concurrency-and-crashes.de.md)
