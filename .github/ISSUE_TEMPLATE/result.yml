@@ -1,0 +1,16 @@
+name: I measured something different
+description: Your own result, or an experiment worth running.
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: What did you test?
+      description: Model, version, setup, tasks and number of runs
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What came out?
+    validations:
+      required: true

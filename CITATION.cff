@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use these results or data, please cite them as below.
+title: "What really helps a coding agent? Measured experiments with Claude Code"
+type: dataset
+authors:
+  - family-names: Zeller
+    given-names: Patric
+date-released: 2026-12-31
+license: MIT
+url: https://github.com/patricznr1/coding-agent-experiments

@@ -1,0 +1,17 @@
+name: I found a mistake
+description: A number, a sentence or a script is wrong.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Page and section, or file and line
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and how can I see it?
+    validations:
+      required: true
