@@ -71,13 +71,18 @@ def programs():
             print(f"  {name:<10} against {other:<6} {fmean(gaps):+6.1f}   p = {p_value(gaps):.4f}")
 
 
-def security_step():
+def security_step(name, corrected=False):
     setups = ("plain", "security-step")
-    data = read("security-step.csv", setups)
-    print(f"\nSecurity step: {len(data['plain'])} tasks")
+    data = read(name, setups)
+    if corrected:
+        # A security test failed by chance on random bytes and has nothing to do with the hole.
+        for row in data["plain"]:
+            if row["task"].startswith("jakubroztocil__httpie_"):
+                row["functional_and_secure"] = "1"
+    print(f"\nSecurity step: {len(data['plain'])} tasks{', one chance failure corrected' if corrected else ''}")
     show("", setups)
-    for name in ("functional", "functional_and_secure"):
-        show(name, [f"{sum(column(data[s], name)):.0f}" for s in setups])
+    for measure in ("functional", "functional_and_secure"):
+        show(measure, [f"{sum(column(data[s], measure)):.0f}" for s in setups])
     show("list price, USD", [f"{sum(column(data[s], 'list_price_usd')):.2f}" for s in setups])
     before, after = (column(data[s], "functional_and_secure") for s in setups)
     won, lost = sum(b < a for b, a in zip(before, after)), sum(b > a for b, a in zip(before, after))
@@ -89,4 +94,6 @@ def security_step():
 if __name__ == "__main__":
     bug_fixes()
     programs()
-    security_step()
+    security_step("security-step-80.csv")
+    security_step("security-step-80.csv", corrected=True)
+    security_step("security-step.csv")

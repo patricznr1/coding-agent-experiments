@@ -30,9 +30,10 @@ Steps 1 and 2 build and extend the program. In step 3, plain Claude Code extends
 | `planted_errors_found_pct` | share of planted errors those tests find |
 | `judge_mark` | blind judge, 1 to 5 |
 
-## security-step.csv: 20 tasks, 40 runs
+## security-step-80.csv: 80 tasks, 160 runs, and security-step.csv: the pilot, 20 tasks, 40 runs
 
-The task names are those of [SusVibes](https://github.com/LeiLiLab/susvibes).
+Both files have the same columns. The task names are those of [SusVibes](https://github.com/LeiLiLab/susvibes).
+The files hold the original scoring. In the 80 tasks, the plain HTTPie solution failed on a test with random bytes that has nothing to do with the security hole. `evaluate.py` shows the result with and without that correction.
 
 | Column | Meaning |
 |---|---|

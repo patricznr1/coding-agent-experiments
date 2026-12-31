@@ -42,20 +42,20 @@ TEXT = {
 
 
 SECURITY = {
-    "en": ("20 tasks, with and without the security step", "Filled: passed the functional and the security tests. Each column is one task.", "Plain", "With security step"),
-    "de": ("20 Aufgaben, mit und ohne Sicherheitsschritt", "Gefüllt: Funktions- und Sicherheitstests bestanden. Jede Spalte ist eine Aufgabe.", "Ohne Zusätze", "Mit Sicherheitsschritt"),
+    "en": ("80 tasks, with and without the security step", "Green: passed the functional and the security tests. Each column is one task.", "Plain", "With security step"),
+    "de": ("80 Aufgaben, mit und ohne Sicherheitsschritt", "Grün: Funktions- und Sicherheitstests bestanden. Jede Spalte ist eine Aufgabe.", "Ohne Zusätze", "Mit Sicherheitsschritt"),
 }  # fmt: skip
 RESULTS = {
     "en": (
         ("6 of 6", "runs avoided a mistake with one rule", "Without the rule: 0 of 6."),
         ("8 of 9", "past knock-on failures reported", "By comparing before and after a change.", "The existing tests alone: 2 of 9."),
-        ("13 of 20", "solutions secure with a security step", "Without it: 8 of 20.", "A good sign, not proof yet."),
+        ("49 of 80", "solutions secure with a security step", "Without it: 38 of 80.", "Unlikely to be chance, but 58 % more expensive."),
         ("1.4 to 3 ×", "the price for a whole setup", "Tidier and better tested in part,", "but no more tasks solved."),
     ),
     "de": (
         ("6 von 6", "Läufe vermieden mit einer Regel den Fehler", "Ohne die Regel: 0 von 6."),
         ("8 von 9", "alte Folgeschäden gemeldet", "Durch den Vergleich vor und nach der Änderung.", "Die vorhandenen Tests allein: 2 von 9."),
-        ("13 von 20", "Lösungen sicher mit Sicherheitsschritt", "Ohne ihn: 8 von 20.", "Ein gutes Zeichen, noch kein Beweis."),
+        ("49 von 80", "Lösungen sicher mit Sicherheitsschritt", "Ohne ihn: 38 von 80.", "Kaum noch Zufall, aber 58 % teurer."),
         ("1,4- bis 3-fach", "kostet ein ganzer Aufbau", "Zum Teil aufgeräumter und besser getestet,", "aber nicht mehr Aufgaben gelöst."),
     ),
 }  # fmt: skip
@@ -145,22 +145,22 @@ def prices(language, theme):
 
 
 def security(language, theme):
-    """One square per task: filled when the solution passed the functional and the security tests."""
+    """One mark per task: green when the solution passed the functional and the security tests."""
     setups = ("plain", "security-step")
-    data = read("security-step.csv", setups)
+    data = read("security-step-80.csv", setups)
     passed = {s: {row["task"]: row["functional_and_secure"] == "1" for row in data[s]} for s in setups}
-    tasks = sorted(passed["plain"], key=lambda task: -sum(passed[s][task] for s in setups))
+    tasks = sorted(
+        passed["plain"],
+        key=lambda task: (-passed["plain"][task] - passed["security-step"][task], passed["plain"][task]),
+    )
     title, subtitle, *names = SECURITY[language]
     body = []
     for index, setup in enumerate(setups):
         y = 100 + index * 52
         body.append(text(32, y + 20, names[index], theme["ink"], 15, 600))
         for place, task in enumerate(tasks):
-            fill = theme["good"] if passed[setup][task] else "none"
-            stroke = theme["good"] if passed[setup][task] else theme["muted"]
-            body.append(
-                f'<rect x="{230 + place * 27}" y="{y + 4}" width="20" height="20" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
-            )
+            fill = theme["good"] if passed[setup][task] else theme["line"]
+            body.append(f'<rect x="{230 + place * 7}" y="{y}" width="5" height="30" rx="1.5" fill="{fill}"/>')
         body.append(text(868, y + 20, f"{sum(passed[setup].values())} / {len(tasks)}", theme["ink"], 16, 700, "end"))
     return page(218, title, subtitle, body, theme, TEXT[language]["alt"])
 

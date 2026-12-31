@@ -18,10 +18,11 @@ Tasks and evaluation were fixed before each comparison, and results without a me
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/results-en-dark.svg">
-  <img alt="6 of 6 runs avoided a mistake with one rule, without it 0 of 6. 8 of 9 past knock-on failures were reported by comparing before and after a change, by the existing tests alone 2 of 9. 13 of 20 solutions were secure with a security step, without it 8 of 20, not proof yet. A whole setup costs 1.4 to 3 times the price without solving more tasks." src="charts/results-en-light.svg">
+  <img alt="6 of 6 runs avoided a mistake with one rule, without it 0 of 6. 8 of 9 past knock-on failures were reported by comparing before and after a change, by the existing tests alone 2 of 9. 49 of 80 solutions were secure with a security step, without it 38 of 80, at a 58 % higher price. A whole setup costs 1.4 to 3 times the price without solving more tasks." src="charts/results-en-light.svg">
 </picture>
 
 **The short version:** the model already writes working code on its own. Whole setups did not make it more correct, but some made it tidier or better tested, and all of them cost more.
+Without help, the code was secure in fewer than half of the tasks tested, all of which invite a security hole.
 What paid off was adding something exactly where the model goes wrong without it.
 
 ## All experiments
@@ -31,7 +32,7 @@ What paid off was adding something exactly where the model goes wrong without it
 | Experiment | Result | What I do with it |
 |---|---|---|
 | **[A rule for a mistake the model really makes](experiments/single-rule.md)**<br><sub>12 runs on the task that decides</sub> | Avoided in 6 of 6 runs, without the rule in 0 of 6. Where the model gets it right anyway, no benefit shown. | No rule without a case that fails |
-| **[A security step with attack tests](experiments/security-step.md)**<br><sub>20 tasks, 40 runs</sub> | 13 instead of 8 of 20 solutions secure, 38 % more expensive | Check again with 80 new tasks |
+| **[A security step with attack tests](experiments/security-step.md)**<br><sub>80 tasks, 160 runs</sub> | 49 instead of 38 of 80 solutions secure, 58 % more expensive | Use it where code handles input from outside |
 | **[Checking after a change what depends on it](experiments/what-changes-break.md)**<br><sub>9 past failures, 24 ordinary changes</sub> | 8 of 9 failures reported, 3 of 24 ordinary changes blocked for no reason | Becomes part of the workflow |
 | **[Looking for the same bug elsewhere](experiments/what-changes-break.md)**<br><sub>10 fixes</sub> | Found in 9 of 10 cases, about 1 USD per search | Keep measuring in daily work |
 | **[Playing through two calls at once and crashes](experiments/concurrency-and-crashes.md)**<br><sub>1 application, 320 orders, 66 crashes</sub> | Found the known bug, silent after the fix | Use it for code that writes to databases |
@@ -82,7 +83,6 @@ No packages and no account needed. The [data](data) covers the bug fixes, the pr
 
 ## Coming next
 
-- The security step on 80 new tasks, unchanged
 - A setup that loads only what is used
 
 New results are added continuously, see the [changelog](CHANGELOG.md).

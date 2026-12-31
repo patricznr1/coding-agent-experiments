@@ -18,10 +18,11 @@ Aufgaben und Auswertung standen vor jedem Vergleich fest, und auch Ergebnisse oh
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/results-de-dark.svg">
-  <img alt="6 von 6 Läufen vermieden mit einer Regel den Fehler, ohne sie 0 von 6. 8 von 9 alten Folgeschäden meldete der Vergleich vor und nach der Änderung, die vorhandenen Tests allein 2 von 9. 13 von 20 Lösungen waren mit Sicherheitsschritt sicher, ohne ihn 8 von 20, noch kein Beweis. Ein ganzer Aufbau kostet das 1,4- bis 3-Fache und löste nicht mehr Aufgaben." src="charts/results-de-light.svg">
+  <img alt="6 von 6 Läufen vermieden mit einer Regel den Fehler, ohne sie 0 von 6. 8 von 9 alten Folgeschäden meldete der Vergleich vor und nach der Änderung, die vorhandenen Tests allein 2 von 9. 49 von 80 Lösungen waren mit Sicherheitsschritt sicher, ohne ihn 38 von 80, bei 58 % höherem Preis. Ein ganzer Aufbau kostet das 1,4- bis 3-Fache und löste nicht mehr Aufgaben." src="charts/results-de-light.svg">
 </picture>
 
 **Kurz gesagt:** Funktionierenden Code schreibt das Modell schon von allein. Ganze Aufbauten machten ihn nicht richtiger, manche aber aufgeräumter oder besser getestet, und alle kosteten mehr.
+Sicher war der Code ohne Hilfe in weniger als der Hälfte der geprüften Aufgaben, die alle eine Sicherheitslücke nahelegen.
 Gelohnt hat sich, genau dort etwas zu ergänzen, wo das Modell ohne Hilfe danebenliegt.
 
 ## Alle Versuche
@@ -31,7 +32,7 @@ Gelohnt hat sich, genau dort etwas zu ergänzen, wo das Modell ohne Hilfe danebe
 | Versuch | Ergebnis | Was ich daraus mache |
 |---|---|---|
 | **[Eine Regel gegen einen Fehler, den das Modell wirklich macht](experiments/single-rule.de.md)**<br><sub>12 Läufe an der entscheidenden Aufgabe</sub> | In 6 von 6 Läufen vermieden, ohne Regel in 0 von 6. Wo das Modell es ohnehin richtig macht, kein Nutzen belegt. | Keine Regel ohne Fall, der scheitert |
-| **[Ein Sicherheitsschritt mit Angriffstests](experiments/security-step.de.md)**<br><sub>20 Aufgaben, 40 Läufe</sub> | 13 statt 8 von 20 Lösungen sicher, 38 % teurer | Mit 80 neuen Aufgaben nachprüfen |
+| **[Ein Sicherheitsschritt mit Angriffstests](experiments/security-step.de.md)**<br><sub>80 Aufgaben, 160 Läufe</sub> | 49 statt 38 von 80 Lösungen sicher, 58 % teurer | Nutzen, wo Code fremde Eingaben verarbeitet |
 | **[Nach einer Änderung prüfen, was davon abhängt](experiments/what-changes-break.de.md)**<br><sub>9 alte Schäden, 24 gewöhnliche Änderungen</sub> | 8 von 9 Schäden gemeldet, 3 von 24 gewöhnlichen Änderungen ohne Grund gesperrt | Wird Teil des Ablaufs |
 | **[Denselben Fehler anderswo suchen](experiments/what-changes-break.de.md)**<br><sub>10 Korrekturen</sub> | In 9 von 10 Fällen gefunden, rund 1 USD je Suche | Im Alltag weiter messen |
 | **[Zwei Aufrufe zugleich und Abstürze durchspielen](experiments/concurrency-and-crashes.de.md)**<br><sub>1 Anwendung, 320 Reihenfolgen, 66 Abstürze</sub> | Den bekannten Fehler gefunden, nach der Korrektur still | Bei Code nutzen, der in Datenbanken schreibt |
@@ -82,7 +83,6 @@ Pakete oder ein Konto brauchst du dafür nicht. Die [Daten](data) decken die Feh
 
 ## Was als Nächstes kommt
 
-- Der Sicherheitsschritt an 80 neuen Aufgaben, unverändert
 - Ein Aufbau, der nur lädt, was benutzt wird
 
 Neue Ergebnisse kommen laufend dazu, die [Änderungen](CHANGELOG.md) stehen auf Englisch.
